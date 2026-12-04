@@ -15,6 +15,12 @@ CREATE TABLE IF NOT EXISTS weather_data (
     precipitation_sum DECIMAL(5,2),
     PRIMARY KEY (city, date)   -- ensures one row per city per date
 );
+CREATE TABLE IF NOT EXISTS sales_data(
+city VARCHAR(50),
+date DATE,
+sales int CHECK(sales>0),
+PRIMARY KEY (city, date)
+);
 """
 cursor.execute(create_table_query)
 conn.commit()
